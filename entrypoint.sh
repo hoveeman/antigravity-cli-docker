@@ -399,9 +399,12 @@ if [ -n "$ANTIGRAVITY_INSTANCE_NAME" ] && command -v agy >/dev/null 2>&1; then
     echo "Setting instance name to: $ANTIGRAVITY_INSTANCE_NAME"
     if [ "$(id -u)" = "0" ]; then
         su - "$APP_USER" -c "HOME='$CONFIG_DIR' PATH='$PATH' agy remote-control start --name '$ANTIGRAVITY_INSTANCE_NAME' --session" >/dev/null 2>&1 || true
+        su - "$APP_USER" -c "HOME='$CONFIG_DIR' PATH='$PATH' agy remote-control stop" >/dev/null 2>&1 || true
     else
         agy remote-control start --name "$ANTIGRAVITY_INSTANCE_NAME" --session >/dev/null 2>&1 || true
+        agy remote-control stop >/dev/null 2>&1 || true
     fi
+    pkill -f "agy remote-control serve" 2>/dev/null || true
 fi
 
 # Start remote control daemon directly with supervisor loop if requested
